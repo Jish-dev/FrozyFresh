@@ -1,0 +1,941 @@
+/* --- 1. Root Variables & Theme Setup --- */
+:root {
+    /* Palette: Forest & Leaf */
+    --primary-dark: #1a4d2e;
+    /* Deep Forest Green */
+    --primary-light: #4caf50;
+    /* Vibrant Leaf Green */
+    --accent-lime: #dcedc8;
+    /* Pale Lime */
+    --surface-light: #f1f8e9;
+    /* Very Light Green Tint */
+    --text-dark: #1b262c;
+
+    /* Brand Colors */
+    --brand-juz: #e65100;
+    /* Deep Orange */
+    --brand-true: #2e7d32;
+    /* Forest Green */
+    --brand-frozen: #0277bd;
+    /* Cold Blue */
+    --brand-nonfruit: #5d4037;
+    /* Rich Brown for Chocolate/Coffee */
+    --ff-green: #14532D;
+    --ff-dark-green: #064E3B;
+    --ff-light-green: #22C55E;
+    --ff-cream: #FFFDF5;
+    --ff-beige: #F5F1E8;
+    --ff-white: #FFFFFF;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.navbar-brand,
+.brand-title {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* --- 2. Advanced Animations & Keyframes --- */
+@keyframes float-soft {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(34, 197, 94, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 200%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+.animate-float {
+    animation: float-soft 6s ease-in-out infinite;
+}
+
+/* --- 3. Component Styling --- */
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-light);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(26, 77, 46, 0.2);
+}
+
+.btn-outline-light {
+    border: 2px solid white;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+}
+
+.btn-outline-light:hover {
+    background-color: white;
+    color: var(--primary-dark);
+}
+
+/* Filter Buttons (Kept for compatibility) */
+.filter-btn {
+    border: 2px solid var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 600;
+    background: transparent;
+    transition: all 0.3s;
+    min-width: 120px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Navbar */
+/* --- 1. Initial State (At the top of the page) --- */
+.navbar {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 25px 0;
+    /* Larger spacing at the top */
+    transition: all 0.4s ease-in-out !important;
+}
+
+/* Big, White, and Extra Bold logo initially */
+.navbar .navbar-brand {
+    font-size: 2.2rem;
+    color: #ffffff !important;
+    font-weight: 900;
+    transition: all 0.4s ease;
+}
+
+.navbar .navbar-brand img {
+    width: 65px;
+    transition: all 0.4s ease;
+}
+
+/* Big, White, and Bold links initially */
+.navbar .nav-link {
+    font-size: 1.15rem;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    /* Bold text */
+    transition: all 0.4s ease;
+}
+
+/* Hero Visual Enhancements */
+.fw-extrabold {
+    font-weight: 800;
+}
+
+.blur-3xl {
+    filter: blur(100px);
+}
+
+.shadow-2xl {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.ls-2 {
+    letter-spacing: 2px;
+}
+
+/* Glassmorphism navbar adjustment when scrolled */
+.navbar-scrolled {
+    background: rgba(11, 30, 17, 0.85) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* The animated underline is white initially */
+.navbar .nav-link::after {
+    background-color: #ffffff;
+}
+
+/* White text stays white on hover at the top */
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #ffffff !important;
+    opacity: 0.8;
+    /* Slight fade effect on hover */
+}
+
+
+/* --- 2. Scrolled State (When scrolling down) --- */
+.navbar.navbar-scrolled {
+    background-color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    padding: 10px 0;
+    /* Shrinks the navbar height */
+}
+
+/* Logo returns to normal size and dark color */
+.navbar.navbar-scrolled .navbar-brand {
+    font-size: 2rem;
+    color: var(--text-dark) !important;
+    font-weight: 800;
+}
+
+.navbar.navbar-scrolled .navbar-brand img {
+    width: 50px;
+}
+
+/* Links return to normal size, normal weight, and dark color */
+.navbar.navbar-scrolled .nav-link {
+    font-size: 0.95rem;
+    color: var(--text-dark) !important;
+    font-weight: 600 !important;
+    /* Returns to standard weight */
+}
+
+/* The animated underline turns to your brand color when scrolled */
+.navbar.navbar-scrolled .nav-link::after {
+    background-color: var(--primary-brand);
+}
+
+/* Hover effect turns to brand color when scrolled */
+.navbar.navbar-scrolled .nav-link:hover,
+.navbar.navbar-scrolled .nav-link.active {
+    color: var(--primary-light) !important;
+    opacity: 1;
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+}
+
+
+
+/* --- 4. Hero Section --- */
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, rgba(26, 77, 46, 0.9), rgba(76, 175, 80, 0.7)), url('https://placehold.co/1920x1080/1a4d2e/FFFFFF?text=Frozy+Fresh') no-repeat center center;
+    background-size: cover;
+    color: white;
+    padding: 160px 0 120px 0;
+    clip-path: ellipse(150% 100% at 50% 0%);
+}
+
+/* --- 5. Brand Cards --- */
+.brand-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s ease;
+    height: 100%;
+    border: 1px solid #eee;
+}
+
+.brand-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(26, 77, 46, 0.15);
+}
+
+.brand-bg {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.brand-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.brand-logo-placeholder {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--primary-dark);
+    position: absolute;
+    bottom: -40px;
+    left: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 6. Product Cards (Legacy elements kept for safety) --- */
+.section-title {
+    color: var(--primary-dark);
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 3rem;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 4px;
+    background-color: var(--primary-light);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.img-placeholder {
+    width: 100%;
+    height: 200px;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #adb5bd;
+    font-size: 0.9rem;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+/* --- 7. Features / USP / Steps --- */
+.feature-box {
+    padding: 2rem;
+    border-radius: 20px;
+    background-color: white;
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s;
+}
+
+.feature-box:hover {
+    border-color: var(--primary-light);
+    background-color: var(--surface-light);
+}
+
+.feature-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background-color: var(--accent-lime);
+    color: var(--primary-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    font-size: 1.8rem;
+}
+
+.step-icon-box {
+    background-color: var(--primary-light);
+    color: white;
+    width: 70px;
+    height: 70px;
+    font-size: 1.8rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+}
+
+/* --- 8. Floating WhatsApp --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    animation: pulse-green 2s infinite;
+}
+
+.whatsapp-float:hover {
+    background-color: #128c7e;
+    color: white;
+    transform: scale(1.1);
+}
+
+@keyframes pulse-green {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* --- 9. Contact & Footer --- */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+footer {
+    background-color: var(--primary-dark);
+    color: white;
+}
+
+footer a:hover {
+    color: var(--primary-light);
+    padding-left: 5px;
+}
+
+/* Utility */
+.text-green {
+    color: var(--primary-light);
+}
+
+.bg-surface {
+    background-color: var(--surface-light);
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+/* ========================================== */
+/* --- FROZY FRESH ORIGINALS CSS --- */
+/* ========================================== */
+.bg-ff-cream {
+    background-color: var(--ff-cream);
+}
+
+.text-ff-dark-green {
+    color: var(--ff-dark-green);
+}
+
+.text-ff-green {
+    color: var(--ff-green);
+}
+
+.text-ff-light-green {
+    color: var(--ff-light-green);
+}
+
+/* Premium Buttons */
+.btn-ff-green {
+    background-color: var(--ff-green);
+    color: white;
+    border: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-ff-green::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: all 0.5s;
+}
+
+.btn-ff-green:hover {
+    background-color: var(--ff-dark-green);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(20, 83, 45, 0.3);
+}
+
+.btn-ff-green:hover::after {
+    animation: shine 1.5s ease-out infinite;
+}
+
+.ff-original-badge {
+    background: linear-gradient(135deg, var(--ff-light-green), var(--ff-green));
+    color: white;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    border-radius: 20px;
+    padding: 6px 16px;
+    display: inline-block;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+/* Cinematic Product Cards */
+.ff-product-card {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.ff-product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    z-index: 2;
+    transition: none;
+    pointer-events: none;
+}
+
+.ff-product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(6, 78, 59, 0.08);
+}
+
+.ff-product-card:hover::before {
+    animation: shine 1.2s ease-out;
+}
+
+.ff-product-card .img-wrapper {
+    height: 250px;
+    background: var(--ff-cream);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.ff-product-card img {
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 1;
+    position: relative;
+}
+
+.ff-product-card:hover img {
+    transform: scale(1.08) rotate(1deg);
+}
+
+.ff-product-card .card-arrow {
+    transition: transform 0.4s ease;
+    display: inline-block;
+}
+
+.ff-product-card:hover .card-arrow {
+    transform: translateX(8px);
+    color: var(--ff-light-green);
+}
+
+/* Made For Menu Cards */
+.menu-card {
+    background: white;
+    border: 1px solid var(--ff-beige);
+    border-radius: 16px;
+    padding: 2rem 1rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+}
+
+.menu-card i {
+    font-size: 2.5rem;
+    color: var(--ff-green);
+    display: block;
+    transition: all 0.4s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--ff-light-green);
+    box-shadow: 0 15px 30px rgba(34, 197, 94, 0.1);
+}
+
+.menu-card:hover i {
+    transform: scale(1.2);
+    color: var(--ff-light-green);
+}
+
+/* Story Section - Animated Timeline */
+.story-container {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.story-line-bg {
+    position: absolute;
+    top: 50px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: var(--ff-beige);
+    z-index: 0;
+}
+
+.story-line-fill {
+    position: absolute;
+    top: 50px;
+    left: 10%;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ff-light-green), var(--ff-green));
+    z-index: 1;
+    transition: width 1.5s ease-in-out;
+}
+
+.story-container:hover .story-line-fill {
+    width: 80%;
+}
+
+.story-step {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s;
+}
+
+.story-step:hover {
+    transform: translateY(-10px);
+}
+
+.story-circle {
+    width: 70px;
+    height: 70px;
+    background: white;
+    border: 3px solid var(--ff-light-green);
+    color: var(--ff-green);
+    font-weight: 800;
+    font-size: 1.3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.4s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.story-step:hover .story-circle {
+    background: var(--ff-green);
+    color: white;
+    border-color: var(--ff-dark-green);
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);
+    transform: scale(1.1);
+}
+
+/* Trust Icons */
+.trust-feature {
+    transition: all 0.4s ease;
+    cursor: default;
+}
+
+.trust-feature i {
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: block;
+}
+
+.trust-feature:hover {
+    transform: translateY(-5px);
+}
+
+.trust-feature:hover i {
+    transform: scale(1.3) rotate(10deg);
+    color: var(--ff-green);
+}
+
+/* Premium CTA Banner */
+.cta-banner {
+    background: linear-gradient(135deg, var(--ff-dark-green), var(--ff-green));
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(6, 78, 59, 0.15);
+    transition: transform 0.4s ease;
+}
+
+.cta-banner:hover {
+    transform: scale(1.01);
+}
+
+/* --- Modern Product Section Redesign Additions --- */
+.modern-product-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.modern-product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-wrap {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-img-wrap .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.modern-product-card:hover .overlay {
+    opacity: 0.2;
+}
+
+.badge-custom {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(5px);
+}
+
+/* Badge Colors based on your theme */
+.bg-juz {
+    background-color: rgba(230, 81, 0, 0.95);
+}
+
+.bg-true {
+    background-color: rgba(46, 125, 50, 0.95);
+}
+
+.bg-nonfruit {
+    background-color: rgba(93, 64, 55, 0.95);
+}
+
+.bg-frozen {
+    background-color: rgba(2, 119, 189, 0.95);
+}
+
+.card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-link-custom {
+    margin-top: auto;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s;
+}
+
+.btn-link-custom:hover {
+    gap: 12px;
+}
+
+.juz-link {
+    color: var(--brand-juz);
+}
+
+.true-link {
+    color: var(--brand-true);
+}
+
+.nonfruit-link {
+    color: var(--brand-nonfruit);
+}
+
+.frozen-link {
+    color: var(--brand-frozen);
+}
+
+.view-all-btn {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.view-all-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(20, 83, 45, 0.4) !important;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: white;
+        padding: 1rem;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-top: 10px;
+    }
+
+    .hero-section {
+        padding: 140px 0 80px 0;
+        clip-path: ellipse(170% 100% at 50% 0%);
+    }
+
+    .display-3 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        padding: 120px 0 60px 0;
+    }
+
+    .display-3 {
+        font-size: 2rem;
+    }
+
+    .brand-bg {
+        height: 150px;
+    }
+
+    .brand-logo-placeholder {
+        width: 60px;
+        height: 60px;
+        bottom: -30px;
+        left: 20px;
+        font-size: 0.9rem;
+    }
+
+    .category-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .category-header .me-3 {
+        margin-right: 0 !important;
+    }
+
+    .contact-info-box {
+        border-radius: 15px 15px 0 0 !important;
+    }
+
+    .contact-form-box {
+        padding: 2rem !important;
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .story-line-bg,
+    .story-line-fill {
+        display: none;
+    }
+
+    .story-step {
+        margin-bottom: 2rem;
+    }
+}

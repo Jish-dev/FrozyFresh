@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozy Fresh - Tender Coconut</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --brand-green: #3b8a3f;
+            --brand-light-green: #eef7ee;
+            --brand-red: #e53935;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --bg-gray: #f9fafb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc;
+            color: var(--text-dark);
+        }
+
+        /* Navbar Styles */
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--brand-green) !important;
+            letter-spacing: 0.5px;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 10px;
+        }
+        .btn-brand {
+            background-color: var(--brand-green);
+            color: white;
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-weight: 500;
+        }
+        .btn-brand:hover {
+            background-color: #2e6d32;
+            color: white;
+        }
+        .btn-outline-brand {
+            border: 1px solid var(--brand-green);
+            color: var(--brand-green);
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-weight: 500;
+        }
+        .btn-outline-brand:hover {
+            background-color: var(--brand-light-green);
+            color: var(--brand-green);
+        }
+
+        /* Product Gallery */
+        .main-image-container {
+            background-color: #f3f4f6;
+            border-radius: 20px;
+            position: relative;
+            padding: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .badge-red {
+            background-color: var(--brand-red);
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+            background-color: #f3f4f6;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .thumbnail.active {
+            border: 2px solid var(--brand-green);
+        }
+        .nav-btn {
+            background: white;
+            border: 1px solid #e5e7eb;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Typography & Details */
+        .breadcrumb-item a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .category-tag {
+            color: var(--brand-green);
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .category-icon {
+            background-color: var(--brand-green);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+        .product-title {
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-top: 5px;
+        }
+        .feature-badge {
+            background-color: var(--brand-light-green);
+            color: var(--brand-green);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Specs Grid */
+        .spec-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .spec-icon {
+            color: var(--brand-green);
+            font-size: 1.1rem;
+        }
+        .spec-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .spec-value {
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background-color: var(--bg-gray);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .why-choose-icon {
+            color: var(--brand-green);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        /* Sidebar Cards */
+        .sidebar-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+        }
+        .bg-whatsapp { background-color: #25D366; }
+        .bg-facebook { background-color: #1877F2; }
+        .bg-link { background-color: #f3f4f6; color: var(--text-dark); }
+
+        /* Bottom Section */
+        .perfect-for-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            padding: 24px;
+            height: 100%;
+        }
+        .perfect-icon-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+        .perfect-icon-wrap i {
+            font-size: 1.8rem;
+            color: var(--brand-green);
+        }
+        .perfect-icon-wrap span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .banner-card {
+            background: linear-gradient(135deg, #2e6d32 0%, #4caf50 100%);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .banner-card h3 {
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="fa-solid fa-basket-shopping text-success"></i>
+                FROZY FRESH
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Products</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#">Advantage</a></li>
+                </ul>
+                <a href="#" class="btn btn-brand">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        
+        <!-- Breadcrumbs -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Juz Crush</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Tender Coconut</li>
+            </ol>
+        </nav>
+
+        <div class="row g-4">
+            <!-- Left Column: Image Gallery -->
+            <div class="col-lg-4">
+                <div class="main-image-container mb-3 shadow-sm">
+                    <span class="badge badge-red position-absolute top-0 end-0 m-3">Juz Crush</span>
+                    <!-- Placeholder for the main tub image -->
+                    <img src="https://via.placeholder.com/300x300.png?text=Product+Image" alt="Tender Coconut Tub" class="img-fluid object-fit-contain h-100">
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center">
+                    <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <div class="d-flex gap-2">
+                        <img src="https://via.placeholder.com/70" alt="thumb1" class="thumbnail active">
+                        <img src="https://via.placeholder.com/70" alt="thumb2" class="thumbnail">
+                        <img src="https://via.placeholder.com/70" alt="thumb3" class="thumbnail">
+                        <img src="https://via.placeholder.com/70" alt="thumb4" class="thumbnail">
+                    </div>
+                    <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Middle Column: Product Info -->
+            <div class="col-lg-5">
+                <div class="category-tag mb-2">
+                    <span class="category-icon">JC</span> JUZ CRUSH
+                </div>
+                <h1 class="product-title">Tender Coconut</h1>
+                <p class="text-muted fw-medium mb-3">Pure. Refreshing. Naturally Yours.</p>
+                
+                <p class="text-secondary mb-4" style="font-size: 0.95rem; line-height: 1.6;">
+                    Made from handpicked tender coconuts, our frozen pulp captures the natural taste, aroma, and nutrients to bring you premium quality in every scoop.
+                </p>
+
+                <!-- Features Tags -->
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <span class="feature-badge"><i class="fa-solid fa-leaf"></i> 100% Natural</span>
+                    <span class="feature-badge"><i class="fa-solid fa-ban"></i> No Preservatives</span>
+                    <span class="feature-badge"><i class="fa-solid fa-droplet"></i> Rich in Nutrients</span>
+                </div>
+
+                <!-- Specifications Grid -->
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <div class="spec-item">
+                            <i class="fa-solid fa-box spec-icon mt-1"></i>
+                            <div>
+                                <p class="spec-title">Pack Size</p>
+                                <p class="spec-value">1.5 KG</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="spec-item">
+                            <i class="fa-regular fa-clock spec-icon mt-1"></i>
+                            <div>
+                                <p class="spec-title">Shelf Life</p>
+                                <p class="spec-value">12 Months</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="spec-item">
+                            <i class="fa-solid fa-temperature-snow spec-icon mt-1"></i>
+                            <div>
+                                <p class="spec-title">Storage</p>
+                                <p class="spec-value">Keep Frozen at -18°C or below</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="spec-item">
+                            <i class="fa-solid fa-tags spec-icon mt-1"></i>
+                            <div>
+                                <p class="spec-title">Category</p>
+                                <p class="spec-value">Juz Crush</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why Choose Section -->
+                <div class="highlight-box">
+                    <h6 class="fw-bold mb-3">Why Choose Our Tender Coconut Pulp?</h6>
+                    <div class="row text-center g-2">
+                        <div class="col-3">
+                            <i class="fa-solid fa-seedling why-choose-icon"></i>
+                            <p class="text-muted" style="font-size: 0.75rem;">Good source of essential nutrients</p>
+                        </div>
+                        <div class="col-3">
+                            <i class="fa-solid fa-bolt why-choose-icon"></i>
+                            <p class="text-muted" style="font-size: 0.75rem;">Natural electrolyte booster</p>
+                        </div>
+                        <div class="col-3">
+                            <i class="fa-solid fa-wand-magic-sparkles why-choose-icon"></i>
+                            <p class="text-muted" style="font-size: 0.75rem;">No artificial color or flavor</p>
+                        </div>
+                        <div class="col-3">
+                            <i class="fa-solid fa-martini-glass why-choose-icon"></i>
+                            <p class="text-muted" style="font-size: 0.75rem;">Perfect for drinks, desserts & more</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Sidebar Actions -->
+            <div class="col-lg-3">
+                
+                <!-- Bulk Enquiry Card -->
+                <div class="sidebar-card">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="fa-solid fa-box-open text-success fs-4"></i>
+                        <h6 class="fw-bold m-0 fs-5">Bulk Enquiry</h6>
+                    </div>
+                    <p class="text-muted small mb-4">Interested in bulk purchase?</p>
+                    <button class="btn btn-outline-brand w-100">Get a Quote</button>
+                </div>
+
+                <!-- Share Product Card -->
+                <div class="sidebar-card">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="fa-solid fa-share-nodes text-success fs-4"></i>
+                        <h6 class="fw-bold m-0 fs-5">Share Product</h6>
+                    </div>
+                    <p class="text-muted small mb-3">Share this product with others</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="social-btn bg-whatsapp"><i class="fa-brands fa-whatsapp fs-5"></i></a>
+                        <a href="#" class="social-btn bg-facebook"><i class="fa-brands fa-facebook-f fs-5"></i></a>
+                        <a href="#" class="social-btn bg-link"><i class="fa-solid fa-link fs-5"></i></a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="row g-4 mt-2">
+            
+            <!-- Perfect For Section -->
+            <div class="col-lg-7">
+                <div class="perfect-for-card">
+                    <h5 class="fw-bold mb-4">Perfect For</h5>
+                    <div class="d-flex justify-content-between flex-wrap gap-3">
+                        <div class="perfect-icon-wrap">
+                            <i class="fa-solid fa-martini-glass-citrus"></i>
+                            <span>Mocktails</span>
+                        </div>
+                        <div class="perfect-icon-wrap">
+                            <i class="fa-solid fa-blender"></i>
+                            <span>Smoothies</span>
+                        </div>
+                        <div class="perfect-icon-wrap">
+                            <i class="fa-solid fa-ice-cream"></i>
+                            <span>Desserts</span>
+                        </div>
+                        <div class="perfect-icon-wrap">
+                            <i class="fa-solid fa-cone-ice-cream"></i>
+                            <span>Ice Cream</span>
+                        </div>
+                        <div class="perfect-icon-wrap">
+                            <i class="fa-solid fa-glass-water"></i>
+                            <span>Shakes</span>
+                        </div>
+                        <div class="perfect-icon-wrap">
+                            <i class="fa-solid fa-store"></i>
+                            <span>Cafes & Restaurants</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner Section -->
+            <div class="col-lg-5">
+                <div class="banner-card">
+                    <h3 class="mb-2 w-75">Taste the purity of tender coconut!</h3>
+                    <p class="w-75">Delicious, hydrating and made to perfection for your business.</p>
+                    <!-- Visual overlay for banner (CSS pseudo-element could be used, or an absolute positioned image like below) -->
+                    <!-- <img src="coconut-splash.png" style="position: absolute; right: -20px; bottom: -20px; width: 200px; opacity: 0.8;" alt="Splash"> -->
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

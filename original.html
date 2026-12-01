@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozy Fresh Originals | Premium Frozen Fruits</title>
+    <link rel="icon" type="image/x-icon" href="img/Frozy Fresh LOGO-3.pdf (3).png">
+
+    <meta name="description"
+        content="Discover Frozy Fresh Originals: 100% natural, ready-to-use frozen fruits including Strawberry, Mango, and Pineapple for zero prep and perfect consistency.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- 1. Root Variables & Theme Setup --- */
+        :root {
+            --primary-dark: #1a4d2e;
+            --primary-light: #4caf50;
+            --text-dark: #1b262c;
+
+            /* Frozy Fresh Originals Colors */
+            --ff-green: #14532D;
+            --ff-dark-green: #064E3B;
+            --ff-light-green: #22C55E;
+            --ff-cream: #FFFDF5;
+            --ff-beige: #F5F1E8;
+            --ff-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--ff-cream);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* --- 2. Advanced Animations --- */
+        @keyframes float-soft {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(1deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(34, 197, 94, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+
+        .animate-float {
+            animation: float-soft 6s ease-in-out infinite;
+        }
+
+        /* --- 3. Navbar --- */
+        .navbar {
+            backdrop-filter: blur(15px);
+            background-color: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            color: var(--primary-dark) !important;
+            font-weight: 900;
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-light) !important;
+        }
+
+        /* --- 4. Hero Section --- */
+        .originals-hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.95), rgba(20, 83, 45, 0.85)), url('https://placehold.co/1920x1080/064E3B/FFFFFF?text=Frozen+Fruits+Pattern') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 180px 0 120px 0;
+            clip-path: ellipse(200% 100% at 50% 0%);
+        }
+
+        /* --- 5. Originals Specific CSS --- */
+        .text-ff-dark-green {
+            color: var(--ff-dark-green);
+        }
+
+        .text-ff-green {
+            color: var(--ff-green);
+        }
+
+        .text-ff-light-green {
+            color: var(--ff-light-green);
+        }
+
+        .btn-ff-green {
+            background-color: var(--ff-green);
+            color: white;
+            border: none;
+            transition: all 0.4s ease;
+        }
+
+        .btn-ff-green:hover {
+            background-color: var(--ff-dark-green);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(20, 83, 45, 0.3);
+        }
+
+        .ff-original-badge {
+            background: linear-gradient(135deg, var(--ff-light-green), var(--ff-green));
+            color: white;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            border-radius: 20px;
+            padding: 8px 18px;
+            display: inline-block;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            animation: pulse-glow 3s infinite;
+        }
+
+        /* Product Cards */
+        .ff-product-card {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .ff-product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(6, 78, 59, 0.08);
+        }
+
+        .ff-product-card .img-wrapper {
+            height: 250px;
+            background: var(--ff-beige);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ff-product-card img {
+            transition: transform 0.8s ease;
+        }
+
+        .ff-product-card:hover img {
+            transform: scale(1.08) rotate(1deg);
+        }
+
+        .ff-product-card .card-arrow {
+            transition: transform 0.4s ease;
+            display: inline-block;
+        }
+
+        .ff-product-card:hover .card-arrow {
+            transform: translateX(8px);
+            color: var(--ff-light-green);
+        }
+
+        /* Menu Cards */
+        .menu-card {
+            background: white;
+            border: 1px solid var(--ff-beige);
+            border-radius: 16px;
+            padding: 2rem 1rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+
+        .menu-card i {
+            font-size: 2.5rem;
+            color: var(--ff-green);
+            display: block;
+            transition: all 0.4s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ff-light-green);
+            box-shadow: 0 15px 30px rgba(34, 197, 94, 0.1);
+        }
+
+        .menu-card:hover i {
+            transform: scale(1.2);
+            color: var(--ff-light-green);
+        }
+
+        /* Story Timeline */
+        .story-line-bg {
+            position: absolute;
+            top: 50px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: var(--ff-beige);
+            z-index: 0;
+        }
+
+        .story-line-fill {
+            position: absolute;
+            top: 50px;
+            left: 10%;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ff-light-green), var(--ff-green));
+            z-index: 1;
+            transition: width 1.5s ease-in-out;
+        }
+
+        .story-container:hover .story-line-fill {
+            width: 80%;
+        }
+
+        .story-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+
+        .story-step:hover {
+            transform: translateY(-10px);
+        }
+
+        .story-circle {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border: 3px solid var(--ff-light-green);
+            color: var(--ff-green);
+            font-weight: 800;
+            font-size: 1.3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.4s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .story-step:hover .story-circle {
+            background: var(--ff-green);
+            color: white;
+            border-color: var(--ff-dark-green);
+            transform: scale(1.1);
+        }
+
+        /* Trust Icons */
+        .trust-feature {
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .trust-feature i {
+            transition: all 0.5s ease;
+            display: block;
+        }
+
+        .trust-feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .trust-feature:hover i {
+            transform: scale(1.3) rotate(10deg);
+            color: var(--ff-green);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--ff-dark-green), var(--ff-green));
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(6, 78, 59, 0.15);
+        }
+
+        /* --- 6. Floating WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+            color: white;
+        }
+
+        @media (max-width: 767px) {
+
+            .story-line-bg,
+            .story-line-fill {
+                display: none;
+            }
+
+            .story-step {
+                margin-bottom: 2rem;
+            }
+
+            .originals-hero {
+                clip-path: ellipse(250% 100% at 50% 0%);
+                padding: 140px 0 80px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="img/Frozy Fresh LOGO-3.pdf (2).png" width="50px" alt="Logo" class="me-2"> FROZY FRESH
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active text-success fw-bold"
+                            href="originals.html">Originals</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="index.html#contact" class="btn btn-primary btn-sm px-4 w-100 w-lg-auto"
+                            style="background-color: var(--primary-light);">Get Quote</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="originals-hero text-center">
+        <div class="container" data-aos="zoom-in" data-aos-duration="1000">
+            <span class="badge bg-white text-success rounded-pill px-3 py-2 mb-3 shadow-sm letter-spacing-1">FROZY FRESH
+                ORIGINALS</span>
+            <h1 class="display-3 fw-bold mb-4">Zero Prep. 100% Yield.</h1>
+            <p class="fs-5 opacity-75 mx-auto" style="max-width: 700px;">
+                Our proprietary line of premium, ready-to-use frozen fruits. Perfectly diced, flash-frozen at peak
+                ripeness, and designed exclusively for the fast-paced food service industry.
+            </p>
+        </div>
+    </section>
+
+    <!-- INTRO & FEATURED -->
+    <section class="py-5 mt-4">
+        <div class="container">
+            <div class="bg-white rounded-4 shadow-sm border border-light p-4 p-lg-5 mb-5 position-relative"
+                data-aos="fade-up">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 order-2 order-lg-1">
+                        <div class="d-inline-flex align-items-center mb-3">
+                            <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--ff-light-green);"
+                                class="me-2"></div>
+                            <span class="text-ff-dark-green fw-bold small text-uppercase letter-spacing-1">100% Natural
+                                Fruit</span>
+                        </div>
+                        <h3 class="display-5 fw-bold text-ff-dark-green mb-3">Ready-to-Use Frozen Fruits</h3>
+                        <p class="fs-5 text-muted mb-4">Carefully selected, flash-frozen, and ready to blend or serve.
+                            We handle the peeling and cutting so your kitchen doesn't have to—saving you hours of labor.
+                        </p>
+                        <ul class="list-unstyled mb-5">
+                            <li class="mb-3 d-flex align-items-center"><i
+                                    class="bi bi-check-circle-fill fs-5 text-ff-light-green me-3"></i> <span
+                                    class="fs-6"><strong>Zero Preparation:</strong> Open the pack and use
+                                    immediately.</span></li>
+                            <li class="mb-3 d-flex align-items-center"><i
+                                    class="bi bi-check-circle-fill fs-5 text-ff-light-green me-3"></i> <span
+                                    class="fs-6"><strong>Peak Ripeness:</strong> Flash-frozen to lock in natural
+                                    sweetness.</span></li>
+                            <li class="mb-3 d-flex align-items-center"><i
+                                    class="bi bi-check-circle-fill fs-5 text-ff-light-green me-3"></i> <span
+                                    class="fs-6"><strong>Absolute Yield:</strong> No seeds, skins, or rotten pieces.
+                                    100% usable.</span></li>
+                        </ul>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="index.html#contact"
+                                class="btn btn-ff-green rounded-pill px-4 py-3 fw-bold shadow-sm">Order Wholesale
+                                Today</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2 text-center position-relative">
+                        <div class="position-absolute top-50 start-50 translate-middle w-75 h-75 bg-success rounded-circle opacity-10"
+                            style="filter: blur(50px);"></div>
+                        <img src="https://placehold.co/600x500/FFFDF5/064E3B?text=Premium+Frozen+Fruit"
+                            alt="Premium Frozen Fruit Packaging"
+                            class="img-fluid rounded-4 shadow-sm animate-float position-relative z-1"
+                            style="max-height: 450px; object-fit: cover; border: 4px solid white;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT CATALOG -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="ff-original-badge mb-3">OUR COLLECTION</span>
+                <h3 class="fw-bold text-ff-dark-green mb-2">Explore Our Fruits</h3>
+                <p class="text-muted">Premium ready-to-use fruit solutions for shakes, juices, and desserts.</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <!-- Strawberry -->
+                <div class="col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="ff-product-card h-100">
+                        <span class="badge bg-success position-absolute top-0 start-0 m-3 z-1 shadow-sm">Ready to
+                            Use</span>
+                        <div class="img-wrapper">
+                            <img src="https://placehold.co/400x300/FFFDF5/064E3B?text=Frozen+Strawberry"
+                                alt="Frozen Strawberry" class="img-fluid w-100 h-100 object-fit-cover">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-ff-dark-green mb-2">Frozen Strawberry</h5>
+                            <p class="small text-muted mb-4">Premium whole berries, flash-frozen for vibrant color and
+                                authentic tart-sweet taste.</p>
+                            <a href="index.html#contact"
+                                class="text-decoration-none text-ff-dark-green fw-bold d-inline-flex align-items-center">
+                                Enquire <i class="bi bi-arrow-right ms-2 card-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mango -->
+                <div class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="ff-product-card h-100">
+                        <span class="badge bg-success position-absolute top-0 start-0 m-3 z-1 shadow-sm">Ready to
+                            Use</span>
+                        <div class="img-wrapper">
+                            <img src="https://placehold.co/400x300/FFFDF5/064E3B?text=Frozen+Mango" alt="Frozen Mango"
+                                class="img-fluid w-100 h-100 object-fit-cover">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-ff-dark-green mb-2">Frozen Mango</h5>
+                            <p class="small text-muted mb-4">Sweet tropical mangoes, perfectly diced and ready to blend
+                                for thick, rich shakes.</p>
+                            <a href="index.html#contact"
+                                class="text-decoration-none text-ff-dark-green fw-bold d-inline-flex align-items-center">
+                                Enquire <i class="bi bi-arrow-right ms-2 card-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pineapple -->
+                <div class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="ff-product-card h-100">
+                        <span class="badge bg-success position-absolute top-0 start-0 m-3 z-1 shadow-sm">Ready to
+                            Use</span>
+                        <div class="img-wrapper">
+                            <img src="https://placehold.co/400x300/FFFDF5/064E3B?text=Frozen+Pineapple"
+                                alt="Frozen Pineapple" class="img-fluid w-100 h-100 object-fit-cover">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-ff-dark-green mb-2">Frozen Pineapple</h5>
+                            <p class="small text-muted mb-4">Juicy and tangy chunks, preserving maximum natural
+                                freshness for mocktails and juices.</p>
+                            <a href="index.html#contact"
+                                class="text-decoration-none text-ff-dark-green fw-bold d-inline-flex align-items-center">
+                                Enquire <i class="bi bi-arrow-right ms-2 card-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mixed Fruits -->
+                <div class="col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="ff-product-card h-100">
+                        <span class="badge bg-success position-absolute top-0 start-0 m-3 z-1 shadow-sm">Ready to
+                            Use</span>
+                        <div class="img-wrapper">
+                            <img src="https://placehold.co/400x300/FFFDF5/064E3B?text=Mixed+Fruits" alt="Mixed Fruits"
+                                class="img-fluid w-100 h-100 object-fit-cover">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold text-ff-dark-green mb-2">Mixed Fruits</h5>
+                            <p class="small text-muted mb-4">A balanced, perfectly proportioned blend of premium fruits,
+                                ideal for signature faloodas.</p>
+                            <a href="index.html#contact"
+                                class="text-decoration-none text-ff-dark-green fw-bold d-inline-flex align-items-center">
+                                Enquire <i class="bi bi-arrow-right ms-2 card-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MADE FOR BETTER MENUS -->
+    <section class="py-5 bg-white">
+        <div class="container py-lg-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h3 class="fw-bold text-ff-dark-green mb-2">Made for Better Menus</h3>
+                <p class="text-muted">Perfectly prepped fruits designed to fit seamlessly into commercial culinary
+                    operations.</p>
+            </div>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 g-lg-4 justify-content-center">
+                <div class="col" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="menu-card"><i class="bi bi-cup-straw"></i>
+                        <h6 class="fw-bold text-ff-dark-green m-0 mt-3">JUICES</h6>
+                    </div>
+                </div>
+                <div class="col" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="menu-card"><i class="bi bi-droplet"></i>
+                        <h6 class="fw-bold text-ff-dark-green m-0 mt-3">SHAKES</h6>
+                    </div>
+                </div>
+                <div class="col" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="menu-card"><i class="bi bi-cake2"></i>
+                        <h6 class="fw-bold text-ff-dark-green m-0 mt-3">DESSERTS</h6>
+                    </div>
+                </div>
+                <div class="col" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="menu-card"><i class="bi bi-flower1"></i>
+                        <h6 class="fw-bold text-ff-dark-green m-0 mt-3">SALADS</h6>
+                    </div>
+                </div>
+                <div class="col" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="menu-card"><i class="bi bi-cup-hot"></i>
+                        <h6 class="fw-bold text-ff-dark-green m-0 mt-3">FALOODA</h6>
+                    </div>
+                </div>
+                <div class="col" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="menu-card"><i class="bi bi-star"></i>
+                        <h6 class="fw-bold text-ff-dark-green m-0 mt-3">CAFÉ SPECIALS</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY TIMELINE -->
+    <section class="py-5 mt-4">
+        <div class="container story-container" data-aos="fade-up">
+            <div class="text-center mb-5">
+                <h3 class="fw-bold text-ff-dark-green m-0">From Farm to Your Menu.</h3>
+                <p class="text-muted mt-2">The journey of Frozy Fresh Originals.</p>
+            </div>
+            <div class="position-relative">
+                <div class="story-line-bg"></div>
+                <div class="story-line-fill"></div>
+                <div class="row g-4 position-relative z-1">
+                    <div class="col-md-3 story-step" data-aos="fade-up" data-aos-delay="0">
+                        <div class="story-circle">01</div>
+                        <h6 class="fw-bold text-ff-dark-green">HARVEST</h6>
+                        <p class="small text-muted mb-0">Sourcing fruit at absolute peak ripeness.</p>
+                    </div>
+                    <div class="col-md-3 story-step" data-aos="fade-up" data-aos-delay="150">
+                        <div class="story-circle">02</div>
+                        <h6 class="fw-bold text-ff-dark-green">PREPARE</h6>
+                        <p class="small text-muted mb-0">Hygienically washed, peeled, and precisely cut.</p>
+                    </div>
+                    <div class="col-md-3 story-step" data-aos="fade-up" data-aos-delay="300">
+                        <div class="story-circle">03</div>
+                        <h6 class="fw-bold text-ff-dark-green">FREEZE</h6>
+                        <p class="small text-muted mb-0">Flash-frozen instantly to lock in nutrients.</p>
+                    </div>
+                    <div class="col-md-3 story-step" data-aos="fade-up" data-aos-delay="450">
+                        <div class="story-circle">04</div>
+                        <h6 class="fw-bold text-ff-dark-green">SERVE</h6>
+                        <p class="small text-muted mb-0">100% ready for your commercial recipes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="py-5 bg-white">
+        <div class="container py-lg-4 text-center">
+            <h3 class="fw-bold text-ff-dark-green mb-5" data-aos="fade-up">Why Choose Our Frozen Fruits?</h3>
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-lg-3 trust-feature" data-aos="fade-up" data-aos-delay="0">
+                    <i class="bi bi-clock-history text-ff-light-green fs-1 mb-3"></i>
+                    <h6 class="fw-bold">ZERO PREP TIME</h6>
+                    <p class="small text-muted px-2">No washing, peeling, or cutting required. Staff efficiency
+                        increases immediately.</p>
+                </div>
+                <div class="col-6 col-lg-3 trust-feature" data-aos="fade-up" data-aos-delay="100">
+                    <i class="bi bi-arrow-repeat text-ff-light-green fs-1 mb-3"></i>
+                    <h6 class="fw-bold">100% YIELD</h6>
+                    <p class="small text-muted px-2">Use exactly what you need. Zero organic waste translates to better
+                        profit margins.</p>
+                </div>
+                <div class="col-6 col-lg-3 trust-feature" data-aos="fade-up" data-aos-delay="200">
+                    <i class="bi bi-snow2 text-ff-light-green fs-1 mb-3"></i>
+                    <h6 class="fw-bold">CONSISTENT FLAVOR</h6>
+                    <p class="small text-muted px-2">Perfectly ripe taste, immune to seasonal shortages and market price
+                        spikes.</p>
+                </div>
+                <div class="col-6 col-lg-3 trust-feature" data-aos="fade-up" data-aos-delay="300">
+                    <i class="bi bi-shield-check text-ff-light-green fs-1 mb-3"></i>
+                    <h6 class="fw-bold">NATURAL QUALITY</h6>
+                    <p class="small text-muted px-2">Pure fruit. Absolutely no added syrups, artificial colors, or
+                        chemical preservatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-5">
+        <div class="container mb-5">
+            <div class="cta-banner p-4 p-lg-5 text-white shadow-lg" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="row align-items-center position-relative z-1">
+                    <div class="col-lg-8 text-center text-lg-start mb-4 mb-lg-0">
+                        <h2 class="display-6 fw-bold mb-3">Upgrade Your Menu Today.</h2>
+                        <p class="fs-5 mb-0 opacity-75">Switch to Frozy Fresh ready-to-use frozen fruits for unmatched
+                            consistency, convenience, and profitability.</p>
+                    </div>
+                    <div class="col-lg-4 text-center text-lg-end">
+                        <a href="index.html#contact"
+                            class="btn bg-white text-ff-dark-green fw-bold rounded-pill px-5 py-3 shadow border-0">Get a
+                            Wholesale Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-5 pb-3" style="background-color: var(--primary-dark); color: white;">
+        <div class="container">
+            <div class="row g-4 border-bottom border-secondary pb-4 mb-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold text-white mb-3"><i class="bi bi-snow2 text-success me-2"></i>FROZY FRESH</h5>
+                    <div class="mt-4">
+                        <a href="https://www.instagram.com/truefroot.mlpm?igsh=Y2VycmI2bnlmcHM5" target="_blank"
+                            class="text-white me-3"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="https://www.facebook.com/Truefroot.mlpm" target="_blank" class="text-white me-3"><i
+                                class="bi bi-facebook fs-4"></i></a>
+                        <a href="https://wa.me/8089648292" target="_blank" class="text-white"><i
+                                class="bi bi-whatsapp fs-4"></i></a>
+                    </div><br>
+                    <p class="text-white-50 small">Your premier partner in Malappuram for wholesale frozen fruit pulps
+                        and frozen foods. Quality frozen, naturally fresh.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-decoration-none small text-white-50">About Us</a></li>
+                        <li><a href="originals.html" class="text-decoration-none small text-white-50">Our Originals</a>
+                        </li>
+                        <li><a href="index.html#contact" class="text-decoration-none small text-white-50">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 ms-auto">
+                    <h6 class="text-white fw-bold mb-3">Contact Us</h6>
+                    <ul class="list-unstyled text-white-50 small">
+                        <li class="mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> Pallikuth Rd, Chungam,
+                            Pattikkad, Kerala</li>
+                        <li class="mb-2"><i class="bi bi-envelope-fill text-success me-2"></i> freshfrozy@gmail.com</li>
+                        <li class="mb-2"><i class="bi bi-telephone-fill text-success me-2"></i> +91 9633648292</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center">
+                <small class="text-white-50">&copy; 2026 Frozy Fresh. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/9633648292" class="whatsapp-float" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+    </script>
+</body>
+
+</html>
